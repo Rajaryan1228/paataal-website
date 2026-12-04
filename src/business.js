@@ -13,6 +13,7 @@ const emailBody = [
   '',
 ].join('\r\n');
 export const contactEmailLink = `mailto:${email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+export const contactGmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 export const address = 'Kasipur, Uttarakhand 244712, India';
 export const established = '2005';
 

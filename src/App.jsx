@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { installMotion } from './motion';
-import { address, company, contactEmailLink, email, established, products } from './business';
+import { address, company, contactEmailLink, contactGmailLink, email, established, products } from './business';
 
 const mapLocation = encodeURIComponent('Kashipur, Uttarakhand, India');
 const mapEmbed = `https://www.google.com/maps?q=${mapLocation}&output=embed`;
@@ -61,8 +61,8 @@ function NavPreview({ section, visible, close }) {
             <span>{address}</span>
             <span className="preview-action">View address and map</span>
           </a>
-          <a className="preview-card preview-copy" href={contactEmailLink} onClick={close}>
-            <strong>Email</strong>
+          <a className="preview-card preview-copy" href={contactGmailLink} target="_blank" rel="noopener noreferrer" onClick={close}>
+            <strong>Email via Gmail</strong>
             <span>{email}</span>
           </a>
         </div>
@@ -258,10 +258,15 @@ function Contact() {
             <div className="contact-item">
               <dt>Email</dt>
               <dd>
-                <a className="email-link" href={contactEmailLink}>
+                <a className="email-link" href={contactGmailLink} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Email ${email} in Gmail (opens in a new tab)`}>
                   <span className="contact-icon email-icon" aria-hidden="true" />
                   <span>{email}</span>
                 </a>
+                <div className="email-options">
+                  <span>Opens in Gmail</span>
+                  <a href={contactEmailLink}>Use your email app</a>
+                </div>
               </dd>
             </div>
           </dl>
@@ -293,7 +298,8 @@ function Footer() {
           </div>
           <div>
             <h2 className="footer-heading">Email us</h2>
-            <a className="footer-email" href={contactEmailLink}>{email}</a>
+            <a className="footer-email" href={contactGmailLink} target="_blank" rel="noopener noreferrer"
+              aria-label={`Email ${email} in Gmail (opens in a new tab)`}>{email}</a>
           </div>
         </div>
         <div className="footer-bottom">
