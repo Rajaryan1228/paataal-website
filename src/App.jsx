@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { installMotion } from './motion';
-import { address, company, email, established, products } from './business';
+import { address, company, contactEmailLink, email, established, products } from './business';
 
 const mapLocation = encodeURIComponent('Kashipur, Uttarakhand, India');
 const mapEmbed = `https://www.google.com/maps?q=${mapLocation}&output=embed`;
@@ -61,7 +61,7 @@ function NavPreview({ section, visible, close }) {
             <span>{address}</span>
             <span className="preview-action">View address and map</span>
           </a>
-          <a className="preview-card preview-copy" href={`mailto:${email}`} onClick={close}>
+          <a className="preview-card preview-copy" href={contactEmailLink} onClick={close}>
             <strong>Email</strong>
             <span>{email}</span>
           </a>
@@ -258,7 +258,7 @@ function Contact() {
             <div className="contact-item">
               <dt>Email</dt>
               <dd>
-                <a className="email-link" href={`mailto:${email}`}>
+                <a className="email-link" href={contactEmailLink}>
                   <span className="contact-icon email-icon" aria-hidden="true" />
                   <span>{email}</span>
                 </a>
@@ -293,7 +293,7 @@ function Footer() {
           </div>
           <div>
             <h2 className="footer-heading">Email us</h2>
-            <a className="footer-email" href={`mailto:${email}`}>{email}</a>
+            <a className="footer-email" href={contactEmailLink}>{email}</a>
           </div>
         </div>
         <div className="footer-bottom">

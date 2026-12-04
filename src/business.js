@@ -1,5 +1,18 @@
 export const company = 'Paataal Disposables Private Limited';
 export const email = 'paataaldisposable@gmail.com';
+const emailSubject = 'Enquiry for Paataal Disposables';
+const emailBody = [
+  'Hello Paataal team,',
+  '',
+  'I’m writing to learn more about Paataal Disposables and your products.',
+  '',
+  'My question is:',
+  '',
+  '',
+  'Thank you,',
+  '',
+].join('\r\n');
+export const contactEmailLink = `mailto:${email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 export const address = 'Kasipur, Uttarakhand 244712, India';
 export const established = '2005';
 
